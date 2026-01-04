@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>Dear Kefi</title>	    
+        <link type="text/css" rel="stylesheet" href="./file/default.css">
+		<script type="text/javascript" src="./file/jquery.min.js"></script>
+		<script type="text/javascript" src="./file/jscex.min.js"></script>
+		<script type="text/javascript" src="./file/jscex-parser.js"></script>
+		<script type="text/javascript" src="./file/jscex-jit.js"></script>
+		<script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
+		<script type="text/javascript" src="./file/jscex-async.min.js"></script>
+		<script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
+		<script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
+		<script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
+	    <style type="text/css">
+        #slideshow {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 280px;
+            height: 320px;
+            z-index: 100;
+            display: none;
+        }
+        #slideshow .camera-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 20px;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        #slideshow .camera-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        #slideshow .lens-small {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #4a90d9, #1a4a7a);
+            border-radius: 50%;
+            border: 2px solid #333;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        #slideshow .flash {
+            width: 35px;
+            height: 25px;
+            background: linear-gradient(145deg, #666, #444);
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+        #slideshow .viewfinder {
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(145deg, #222, #111);
+            border-radius: 3px;
+            border: 1px solid #444;
+        }
+        #slideshow .photo-area {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid #444;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+        }
+        #slideshow .photo-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        #slideshow .photo-area img.active {
+            opacity: 1;
+        }
+        #slideshow .camera-bottom {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        #slideshow .shutter-btn {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #c0392b, #96281b);
+            border-radius: 50%;
+            border: 3px solid #888;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        #slideshow .shutter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+        #slideshow .shutter-btn:active {
+            transform: scale(0.95);
+        }
+        </style>
+</head>
+    <body>
+        <div id="main">
+            <div id="error">Please use <a href="https://www.google.com/chrome/">Chrome</a> or <a href="https://www.mozilla.org/firefox/">Firefox</a> browser, or the latest version of other browsers.</div>
+            <audio autoplay="autoplay" height="100" width="100">
+                    <source src="glue_song.mp3" type="audio/mp3" />
+                    <embed height="100" width="100" src="glue_song.mp3" />
+            </audio>
+            <div id="wrap">
+                <div id="text">
+                    <div id="code"> <font color="#FF0000"> <span class="say"></span><br>
+                      <span class="say">I've known you for so long </span><br>
+                      <span class="say">Yet a part of me wished we've known each other for longer</span><br>
+                      <span class="say">Every leaf on every tree must fall</span><br>             
+                      <span class="say">Till the world sings a mournful song</span><br>
+                      <span class="say">For any memory of yours to not linger</span><br>
+                      <span class="say">I wish I could relive them all</span><br>
+                      <span class="say">But for now, all I can say is</span><br>
+                      <span class="say">I love you so much Kefi</span><br>
+                      <span class="say">Happy Anniversary</span><br>
+                    </div>
+                  </div>
+                <div id="clock-box">
+                    <span class="STYLE1"></span><font color="#33CC00"></font>
+<span class="STYLE1"></span>
+                  <div id="clock"></div>
+              </div>
+                <canvas id="canvas" width="1100" height="680"></canvas>
+            </div>
+
+            <!-- Photo Slideshow - Vintage Camera -->
+            <div id="slideshow">
+                <div class="camera-frame">
+                    <div class="camera-top">
+                        <div class="lens-small"></div>
+                        <div class="flash"></div>
+                        <div class="viewfinder"></div>
+                    </div>
+                    <div class="photo-area">
+                        <img src="./images/image.png" class="active" />
+                        <img src="./images/image1.png" />
+                        <img src="./images/2.png" />
+                        <img src="./images/WhatsApp Image 2026-01-04 at 12.35.42 AM.jpeg" />
+                        <img src="./images/WhatsApp Image 2026-01-04 at 12.36.09 AM.jpeg" />
+                    </div>
+                    <div class="camera-bottom">
+                        <div class="shutter-btn" onclick="window.location.href='wordle.html'" title="Click me! 📷"></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    
+    <script>
+    </script>
+
+    <script>
+    (function(){
+        var canvas = $('#canvas');
+		
+        if (!canvas[0].getContext) {
+            $("#error").show();
+            return false;        }
+
+        var width = canvas.width();
+        var height = canvas.height();        
+        canvas.attr("width", width);
+        canvas.attr("height", height);
+        var opts = {
+            seed: {
+                x: width / 2 - 20,
+                color: "rgb(190, 26, 37)",
+                scale: 2
+            },
+            branch: [
+                [535, 680, 570, 250, 500, 200, 30, 100, [
+                    [540, 500, 455, 417, 340, 400, 13, 100, [
+                        [450, 435, 434, 430, 394, 395, 2, 40]
+                    ]],
+                    [550, 445, 600, 356, 680, 345, 12, 100, [
+                        [578, 400, 648, 409, 661, 426, 3, 80]
+                    ]],
+                    [539, 281, 537, 248, 534, 217, 3, 40],
+                    [546, 397, 413, 247, 328, 244, 9, 80, [
+                        [427, 286, 383, 253, 371, 205, 2, 40],
+                        [498, 345, 435, 315, 395, 330, 4, 60]
+                    ]],
+                    [546, 357, 608, 252, 678, 221, 6, 100, [
+                        [590, 293, 646, 277, 648, 271, 2, 80]
+                    ]]
+                ]] 
+            ],
+            bloom: {
+                num: 700,
+                width: 1080,
+                height: 650,
+            },
+            footer: {
+                width: 1200,
+                height: 5,
+                speed: 10,
+            }
+        }
+
+        var tree = new Tree(canvas[0], width, height, opts);
+        var seed = tree.seed;
+        var foot = tree.footer;
+        var hold = 1;
+
+        canvas.click(function(e) {
+            var offset = canvas.offset(), x, y;
+            x = e.pageX - offset.left;
+            y = e.pageY - offset.top;
+            if (seed.hover(x, y)) {
+                hold = 0; 
+                canvas.unbind("click");
+                canvas.unbind("mousemove");
+                canvas.removeClass('hand');
+            }
+        }).mousemove(function(e){
+            var offset = canvas.offset(), x, y;
+            x = e.pageX - offset.left;
+            y = e.pageY - offset.top;
+            canvas.toggleClass('hand', seed.hover(x, y));
+        });
+
+        var seedAnimate = eval(Jscex.compile("async", function () {
+            seed.draw();
+            while (hold) {
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canScale()) {
+                seed.scale(0.95);
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canMove()) {
+                seed.move(0, 2);
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+        }));
+
+        var growAnimate = eval(Jscex.compile("async", function () {
+            do {
+    	        tree.grow();
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canGrow());
+        }));
+
+        var flowAnimate = eval(Jscex.compile("async", function () {
+            do {
+    	        tree.flower(2);
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canFlower());
+        }));
+
+        var moveAnimate = eval(Jscex.compile("async", function () {
+            tree.snapshot("p1", 240, 0, 610, 680);
+            while (tree.move("p1", 500, 0)) {
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+            foot.draw();
+            tree.snapshot("p2", 500, 0, 610, 680);
+
+            // Create a static background canvas for the tree
+            var bgCanvas = document.createElement('canvas');
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            bgCanvas.id = 'bg-canvas';
+            bgCanvas.style.cssText = 'position:absolute;left:0;top:0;z-index:0;';
+            var bgCtx = bgCanvas.getContext('2d');
+            bgCtx.drawImage(canvas[0], 0, 0);
+            canvas.before(bgCanvas);
+            canvas.css('position', 'absolute').css('left', '0').css('top', '0').css('z-index', '1');
+            
+            canvas.css("background", "#ffe");
+            $await(Jscex.Async.sleep(300));
+            canvas.css("background", "transparent");
+        }));
+
+        var jumpAnimate = eval(Jscex.compile("async", function () {
+            var ctx = tree.ctx;
+            while (true) {
+                tree.ctx.clearRect(0, 0, width, height);
+                tree.jump();
+                foot.draw();
+                $await(Jscex.Async.sleep(25));
+            }
+        }));
+
+        var textAnimate = eval(Jscex.compile("async", function () {
+		    var together = new Date();
+		    together.setFullYear(2023, 10, 18); 			
+		    together.setHours(20);						
+		    together.setMinutes(0);					
+		    together.setSeconds(0);					
+		    together.setMilliseconds(2);				
+
+		    $("#code").show().typewriter();
+            $("#clock-box").fadeIn(500);
+            
+            // Start slideshow
+            $("#slideshow").fadeIn(1000);
+            var slides = $("#slideshow .photo-area img");
+            var currentSlide = 0;
+            setInterval(function() {
+                slides.eq(currentSlide).removeClass("active");
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides.eq(currentSlide).addClass("active");
+            }, 3000);
+            
+            while (true) {
+                timeElapse(together);
+                $await(Jscex.Async.sleep(1000));
+            }
+        }));
+
+        var runAsync = eval(Jscex.compile("async", function () {
+            $await(seedAnimate());
+            $await(growAnimate());
+            $await(flowAnimate());
+            $await(moveAnimate());
+
+            textAnimate().start();
+
+            $await(jumpAnimate());
+        }));
+
+        runAsync().start();
+    })();
+    </script></body></html>
